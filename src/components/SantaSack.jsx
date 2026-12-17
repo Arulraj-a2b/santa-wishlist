@@ -34,7 +34,7 @@ export default function SantaSack({ selected, setSelected, toggle }) {
   };
 
   const quick = [
-    { label: "Any one", ids: () => [WISHES[(Math.random() * 3) | 0].id] },
+    { label: "Any one", ids: () => ["camera"] },
     { label: `${FAMILY.kid}'s two`, ids: () => ["camera", "laptop"] },
     { label: "All three ✨", ids: () => WISHES.map((w) => w.id) },
   ];

@@ -84,9 +84,19 @@ export default function App() {
             <span className="line accent">Santa,</span>
           </h1>
           <p className="hero-sub">
-            We've been <em>mostly</em> good this year. Here's our list:{" "}
-            <strong>{kidCount} wishes for little {FAMILY.kid}</strong> and{" "}
-            <strong>1 for tired Appa</strong>. Pick any one, any two, or all three.
+            😇 We've been <em>mostly</em> good this year{" "}
+            <span className="aside">(the "mostly" is Appa's fault 🙈)</span>.
+            Here's our tiny, very reasonable list 👇
+          </p>
+          <ul className="hero-pills">
+            <li style={{ "--i": 0 }}><span className="pill-emoji">🧸</span><span><strong>{kidCount} wishes</strong> for little {FAMILY.kid}</span></li>
+            <li style={{ "--i": 1 }}><span className="pill-emoji">😴</span><span><strong>1 wish</strong> for tired Appa</span></li>
+            <li style={{ "--i": 2 }}><span className="pill-emoji">🤞</span><span>Pick <strong>1, 2 or all 3</strong>, no pressure*</span></li>
+          </ul>
+          <p className="hero-fine">
+            🍪 Cookies ready · 🥛 Badam milk ready · 🥕 Carrots for the reindeer ready
+            <br />
+            <small>*a little pressure</small>
           </p>
           <Countdown />
           <div className="hero-cta">
