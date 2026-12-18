@@ -72,7 +72,7 @@ export default function App() {
           <span className="brand">🎅 Team {FAMILY.dad}</span>
           <div className="topbar-links">
             <a href="#wishes">Wishes</a>
-            <a href="#sack">Santa's sack</a>
+            <a href="#sack"><span className="hide-sm">Santa's sack</span><span className="show-sm">Sack</span></a>
             <a href="#deliver">Address</a>
           </div>
         </nav>

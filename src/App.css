@@ -39,8 +39,8 @@
 .confetti-canvas {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: 200;
   pointer-events: none;
 }
@@ -151,6 +151,8 @@
 
 .hero-badge {
   display: inline-flex;
+  max-width: 100%;
+  text-wrap: balance;
   align-items: center;
   gap: 0.5rem;
   margin: 0 0 1.4rem;
@@ -211,6 +213,7 @@
 }
 .hero-pills li {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem 0.5rem 0.55rem;
@@ -930,7 +933,9 @@ main { position: relative; z-index: 2; }
 .modal-card {
   width: min(440px, 100%);
   max-height: 90vh;
+  max-height: 90dvh;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 2rem 1.6rem 1.6rem;
   text-align: center;
   color: #2e1f08;
@@ -1137,6 +1142,8 @@ main { position: relative; z-index: 2; }
 /* =========================================================
    Responsive
    ========================================================= */
+.show-sm { display: none; }
+
 @media (max-width: 1024px) {
   .wish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wish:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 560px; width: 100%; justify-self: center; }
@@ -1148,7 +1155,16 @@ main { position: relative; z-index: 2; }
 }
 
 @media (max-width: 680px) {
-  .topbar-links { display: none; }
+  .topbar { flex-wrap: wrap; row-gap: 0.5rem; padding-right: 4.5rem; }
+  .topbar-links { order: 2; width: 100%; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+  .topbar-links::-webkit-scrollbar { display: none; }
+  .topbar-links a {
+    flex: none;
+    font-size: 0.82rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
   .moon { top: 0.9rem; right: 0.9rem; width: 44px; }
   .hero-badge { font-size: 0.78rem; }
   .nice-grid { grid-template-columns: 1fr; }
@@ -1156,18 +1172,72 @@ main { position: relative; z-index: 2; }
   .wish:last-child:nth-child(odd) { max-width: none; }
   .hero-cta { width: 100%; flex-direction: column; }
   .hero-cta .btn { width: 100%; }
+  .label { transform: none; }
   .label-foot { flex-direction: column; align-items: flex-start; }
   .label-top { align-items: center; }
   .stamp { width: 66px; height: 74px; font-size: 1.5rem; }
   .stamp small { font-size: 0.5rem; }
+  .modal-card { padding: 1.6rem 1.1rem 1.2rem; }
+  .modal-card h3 { font-size: 1.5rem; }
 }
 
 @media (max-width: 420px) {
-  .hero-inner { padding-top: 1rem; }
+  .topbar { padding-left: 0.9rem; }
+  .topbar-links a { font-size: 0.78rem; padding: 0.38rem 0.65rem; }
+  .hide-sm { display: none; }
+  .show-sm { display: inline; }
+  .hero-inner { padding-top: 1rem; padding-left: 0.9rem; padding-right: 0.9rem; }
+  .hero-badge { font-size: 0.72rem; padding: 0.4rem 0.8rem; gap: 0.35rem; }
+  .hero-pills li { font-size: 0.88rem; padding-right: 0.8rem; }
   .count-cell { border-radius: 14px; }
-  .label-row { grid-template-columns: auto 1fr; }
+  .count-label { font-size: 0.62rem; letter-spacing: 0.1em; }
+  .section { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .sack-grid { padding: 1rem 0.75rem; border-radius: var(--radius); }
+  .sack { margin-top: 2rem; }
+  .pick { gap: 0.65rem; padding: 0.5rem 0.6rem 0.5rem 0.5rem; }
+  .pick img { width: 46px; height: 46px; }
+  .pick-text strong { font-size: 0.95rem; line-height: 1.25; }
+  .pick-text small { font-size: 0.8rem; }
+  .pick-check { width: 30px; height: 30px; }
+  .chip { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+  .verdict { padding: 0.95rem; gap: 0.7rem; }
+  .verdict-emoji { font-size: 1.8rem; }
+  .verdict h3 { font-size: 1.1rem; }
+  .label { padding: 1.4rem 1.1rem; }
+  .label-top { gap: 0.6rem; }
+  .label-kicker { font-size: 0.66rem; letter-spacing: 0.12em; }
+  .label-row { grid-template-columns: auto 1fr; gap: 0.25rem 0.6rem; }
+  .label-icon { font-size: 1.15rem; }
   .label-row .copy { grid-column: 2; justify-self: start; }
+  .phone { font-size: 1.05rem; }
+  .barcode { max-width: 100%; overflow: hidden; }
   .wish-note { font-size: 1.2rem; }
+  .footer-lights { gap: 0.45rem; overflow: hidden; }
+}
+
+@media (max-width: 340px) {
+  .hero-title { font-size: 3.1rem; }
+  .countdown { gap: 0.3rem; }
+  .count-num { font-size: 1.4rem; }
+  .count-label { font-size: 0.55rem; letter-spacing: 0.06em; }
+  .stamp { width: 56px; height: 64px; font-size: 1.2rem; }
+  .stamp small { display: none; }
+}
+
+/* Phones held sideways: short viewport, keep the hero and sack compact */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { min-height: auto; }
+  .hero-inner { padding-top: 0.5rem; padding-bottom: clamp(6rem, 18vw, 9rem); }
+  .hero-title { font-size: clamp(2.8rem, 16vh, 4.5rem); }
+  .hero-badge { margin-bottom: 0.8rem; }
+  .hero-cta { width: auto; flex-direction: row; }
+  .hero-cta .btn { width: auto; }
+  .moon { width: 48px; top: 4rem; }
+  .village { height: clamp(110px, 18vw, 170px); }
+  .scroll-cue { display: none; }
+  .section { padding-top: 3rem; padding-bottom: 3rem; }
+  .sack-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+  .sack { width: min(190px, 80%); margin-top: 2.5rem; }
 }
 
 @media (hover: none) {
