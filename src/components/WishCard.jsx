@@ -1,12 +1,11 @@
 import { useRef } from "react";
 import useInView from "./useInView";
-import { FAMILY, rupees } from "../data/wishes";
+import { FAMILY } from "../data/wishes";
 
 export default function WishCard({ wish, index, inSack, onToggle }) {
   const [ref, inView] = useInView(0.3);
   const tiltRef = useRef(null);
   const forKid = wish.owner === "kid";
-  const off = Math.round((1 - wish.price / wish.mrp) * 100);
 
   const onMove = (e) => {
     if (e.pointerType !== "mouse") return;
@@ -46,7 +45,6 @@ export default function WishCard({ wish, index, inSack, onToggle }) {
           <span className={`owner-tag ${forKid ? "kid" : "dad"}`}>
             {forKid ? `🧒 For ${FAMILY.kid}` : `👨 For ${FAMILY.dad} (Appa)`}
           </span>
-          <span className="off-tag">-{off}%</span>
           <img src={wish.image} alt={wish.product} loading="lazy" />
         </div>
 
@@ -62,11 +60,6 @@ export default function WishCard({ wish, index, inSack, onToggle }) {
             <span className="note-pin" aria-hidden="true">📌</span>
             {wish.note}
           </blockquote>
-
-          <div className="wish-price">
-            <span className="now">{rupees(wish.price)}</span>
-            <span className="was">{rupees(wish.mrp)}</span>
-          </div>
 
           <div className="wish-actions">
             <button

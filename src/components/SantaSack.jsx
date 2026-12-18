@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { WISHES, FAMILY, verdictFor, rupees } from "../data/wishes";
+import { WISHES, FAMILY, verdictFor } from "../data/wishes";
 import { fireConfetti } from "./confetti";
 import useInView from "./useInView";
 
@@ -15,7 +15,6 @@ export default function SantaSack({ selected, setSelected, toggle }) {
   const [sent, setSent] = useState(false);
   const prevCount = useRef(selected.length);
   const verdict = verdictFor(selected);
-  const total = WISHES.filter((w) => selected.includes(w.id)).reduce((s, w) => s + w.price, 0);
   const legend = selected.length === WISHES.length;
 
   useEffect(() => {
@@ -79,9 +78,9 @@ export default function SantaSack({ selected, setSelected, toggle }) {
             {legend && <div className="legend-stamp">LEGEND</div>}
           </div>
           <div className="sack-total">
-            <span>Sleigh bill</span>
-            <strong>{rupees(total)}</strong>
-            <small>{selected.length} of {WISHES.length} gifts · prices from Amazon.in</small>
+            <span>In the sack</span>
+            <strong>{selected.length} of {WISHES.length}</strong>
+            <small>gifts picked</small>
           </div>
         </div>
 
@@ -101,7 +100,7 @@ export default function SantaSack({ selected, setSelected, toggle }) {
                   <img src={w.image} alt="" />
                   <span className="pick-text">
                     <strong>{w.title}</strong>
-                    <small>{w.owner === "kid" ? `for ${FAMILY.kid}` : "for Appa"} · {rupees(w.price)}</small>
+                    <small>{w.owner === "kid" ? `for ${FAMILY.kid}` : "for Appa"}</small>
                   </span>
                   <span className="pick-check" aria-hidden="true">{on ? "✓" : "+"}</span>
                 </button>

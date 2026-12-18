@@ -13,8 +13,6 @@ export const WISHES = [
     product: "Cason Mini Digital Camera for Kids (Panda)",
     image: "/wishes/camera.jpg",
     link: "https://amzn.in/d/05W3d1n3",
-    price: 1585,
-    mrp: 2995,
     perks: ["48MP dual lens · 1080p video", "Built-in games & silly filters", "4GB card included"],
     note: "I promise to take only 4,000 photos a day. Mostly of Appa snoring on the sofa. 📸",
     accent: "#7cc4ff",
@@ -26,8 +24,6 @@ export const WISHES = [
     product: "Toy Laptop for Kids with Mouse, 30 Learning Activities",
     image: "/wishes/laptop.jpg",
     link: "https://amzn.in/d/0jkvbzCG",
-    price: 2299,
-    mrp: 2999,
     perks: ["30 learning games", "Spelling, maths, typing & music", "Comes with a real mouse 🖱️"],
     note: "Appa has a laptop. I also have VERY important meetings. With my teddy. 💼",
     accent: "#ffcf5c",
@@ -39,8 +35,6 @@ export const WISHES = [
     product: "Dealsure Wireless Heated Neck & Shoulder Massager",
     image: "/wishes/massager.jpg",
     link: "https://amzn.in/d/0eISQPdB",
-    price: 1945,
-    mrp: 3999,
     perks: ["Wireless, with built-in heat", "Multiple massage modes", "Neck, shoulders & back"],
     note: "Carried a kid on my shoulders all year. My neck is now a question mark. Please send help. 🙏",
     accent: "#ff7a8a",
@@ -92,5 +86,3 @@ export const VERDICTS = {
 };
 
 export const verdictFor = (ids) => VERDICTS[[...ids].sort().join("+")];
-
-export const rupees = (n) => "₹" + n.toLocaleString("en-IN");

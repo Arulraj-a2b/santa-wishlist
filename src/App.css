@@ -684,7 +684,7 @@ main { position: relative; z-index: 2; }
 }
 .wish-tilt:hover .wish-media img { transform: scale(1.06); }
 
-.owner-tag, .off-tag {
+.owner-tag {
   position: absolute;
   z-index: 2;
   top: 0.7rem;
@@ -696,7 +696,6 @@ main { position: relative; z-index: 2; }
 .owner-tag { left: 0.7rem; color: #fff; }
 .owner-tag.kid { background: linear-gradient(135deg, #3d8bff, #7c6bff); }
 .owner-tag.dad { background: linear-gradient(135deg, var(--red), #ff7a59); }
-.off-tag { right: 0.7rem; background: #0b1030; color: var(--gold); }
 
 .wish-body {
   flex: 1;
@@ -732,11 +731,8 @@ main { position: relative; z-index: 2; }
 }
 .note-pin { position: absolute; top: -0.7rem; right: 0.6rem; font-size: 1.1rem; }
 
-.wish-price { display: flex; align-items: baseline; gap: 0.6rem; margin-top: auto; padding-top: 1.2rem; }
-.wish-price .now { font-family: var(--display); font-size: 1.7rem; font-weight: 700; color: var(--gold); }
-.wish-price .was { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
 
-.wish-actions { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
+.wish-actions { display: grid; gap: 0.6rem; margin-top: auto; padding-top: 1.2rem; }
 .btn-sack {
   color: var(--cream);
   background: rgba(255, 255, 255, 0.1);
