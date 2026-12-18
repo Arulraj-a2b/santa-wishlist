@@ -569,7 +569,7 @@ main { position: relative; z-index: 2; }
   gap: clamp(1rem, 2.4vw, 1.8rem);
 }
 
-.wish { perspective: 1200px; }
+.wish { perspective: 1200px; min-width: 0; }
 
 .wish-tilt {
   --rx: 0deg;
@@ -668,6 +668,9 @@ main { position: relative; z-index: 2; }
 
 .wish-media {
   position: relative;
+  flex: none;
+  min-width: 0;
+  min-height: 0;
   margin: 0.8rem 0.8rem 0;
   border-radius: calc(var(--radius) - 8px);
   background: #fff;
@@ -675,7 +678,10 @@ main { position: relative; z-index: 2; }
   overflow: hidden;
   transform: translateZ(30px);
 }
+/* Absolutely positioned so the photo's natural size can't stretch the 4:3 box (iOS Safari did) */
 .wish-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -1146,7 +1152,7 @@ main { position: relative; z-index: 2; }
 }
 
 @media (max-width: 820px) {
-  .sack-grid { grid-template-columns: 1fr; }
+  .sack-grid { grid-template-columns: minmax(0, 1fr); }
   .sack { width: min(240px, 70%); }
 }
 
@@ -1163,8 +1169,8 @@ main { position: relative; z-index: 2; }
   }
   .moon { top: 0.9rem; right: 0.9rem; width: 44px; }
   .hero-badge { font-size: 0.78rem; }
-  .nice-grid { grid-template-columns: 1fr; }
-  .wish-grid { grid-template-columns: 1fr; }
+  .nice-grid { grid-template-columns: minmax(0, 1fr); }
+  .wish-grid { grid-template-columns: minmax(0, 1fr); }
   .wish:last-child:nth-child(odd) { max-width: none; }
   .hero-cta { width: 100%; flex-direction: column; }
   .hero-cta .btn { width: 100%; }

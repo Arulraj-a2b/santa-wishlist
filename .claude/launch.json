@@ -4,8 +4,23 @@
     {
       "name": "santa-wishlist",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5173"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173"
+      ],
       "port": 5173
+    },
+    {
+      "name": "santa-wishlist-prod",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npm run build && npx vite preview --host 127.0.0.1 --port 4173 --strictPort"
+      ],
+      "port": 4173
     }
   ]
 }
